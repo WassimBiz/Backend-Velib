@@ -1,0 +1,41 @@
+# Environnement virtuel Python
+.venv/
+venv/
+ENV/
+env/
+
+# Fichiers de base de données SQLite
+*.sqlite3
+
+# Fichiers compilés Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Dossiers de migration compilés
+**/migrations/__pycache__/
+
+# Fichiers/dossiers de configuration ou secrets locaux
+*.env
+.env.*
+
+# Fichiers/dossiers de logs
+*.log
+
+# Dossiers de cache
+.cache/
+*.egg-info/
+dist/
+build/
+
+# Dossiers ou fichiers spécifiques à l’IDE
+.vscode/
+.idea/
+*.swp
+
+# Dossiers statiques générés (si applicable)
+staticfiles/
+media/
+
+# Dossier lib (déjà présent)
+lib/

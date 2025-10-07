@@ -1,0 +1,44 @@
+Introduction
+Ce projet, nommé "Backend Velib", est une application backend développée avec Django et Django Rest Framework. Il permet de gérer les réservations de vélos (Vélib) dans différentes stations. L'application est structurée en plusieurs applications Django, chacune ayant son propre ensemble de modèles, vues, et URL.
+
+Description des Modèles
+Stationnement
+Attributs : id, name, address
+Description : Représente un endroit où les vélos peuvent être laissés.
+Velib
+Attributs : id, name, location
+Description : Représente un vélo disponible pour la réservation.
+Reservation
+Attributs : id, station_name, bike_id, start_time, end_time, is_cancelled, availability
+Description : Représente une réservation de vélo, liée à un vélo et à une station.
+Relations entre les Modèles
+Stationnement - Reservation : Un-Plus (1-N)
+Velib - Reservation : Un-Plus (1-N)
+Stationnement - Velib : Un-Plus (1-N)
+Vues
+L'application utilise Django Rest Framework pour définir les vues. Les vues principales sont :
+
+ReservationListCreateView : Liste et crée des réservations.
+ReservationDetailView : Détails d'une réservation spécifique.
+HomeView : Vue d'accueil, affiche le formulaire de réservation.
+MakeReservationView : Crée une nouvelle réservation.
+URL
+Les URL sont définies dans urls.py de l'application reservations et sont incluses dans le projet via velib_reservation_api/urls.py. Les principales URL sont :
+
+/reservations/ : Liste et crée des réservations.
+/reservations/<int:pk>/ : Détails d'une réservation spécifique.
+/home/ : Vue d'accueil.
+/make-reservation/ : Formulaire de réservation.
+Tests
+Les tests sont définis dans tests.py de chaque application. Ils couvrent les modèles et les vues. Pour exécuter les tests, utilisez la commande python manage.py test.
+
+Instructions de Déploiement
+Prérequis : Python 3.8+, Django 3.2+, Django Rest Framework.
+Installation : Clonez le dépôt, créez un environnement virtuel (python -m venv.venv), activez-le (source.venv/bin/activate sur Linux/Mac, .venv\Scripts\activate sur Windows), puis installez les dépendances (pip install -r requirements.txt).
+Configuration : Configurez les variables d'environnement nécessaires, notamment la clé secrète de Django.
+Migrations : Exécutez python manage.py migrate pour créer les bases de données.
+Collecte des statiques : Exécutez python manage.py collectstatic pour collecter les fichiers statiques.
+Démarrage du serveur : Exécutez python manage.py runserver pour démarrer le serveur de développement.
+Conclusion
+Ce document fournit une vue d'ensemble de l'application "Backend Velib". Pour des détails plus spécifiques ou des modifications, consultez le code source et les fichiers de documentation spécifiques à chaque partie de l'application.
+

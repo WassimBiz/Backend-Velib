@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Backend Velib</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Réservation de Vélib</h1>
+    <form action="{% url 'make_reservation' %}" method="post">
+        {% csrf_token %}
+        <label for="station_name">Nom de la station :</label>
+        <input type="text" id="station_name" name="station_name" required>
+        <label for="bike_id">Numéro de vélo :</label>
+        <input type="text" id="bike_id" name="bike_id" required>
+        <label for="start_time">Heure de début :</label>
+        <input type="text" id="start_time" name="start_time" placeholder="Heures et minutes" required>
+        <label for="end_time">Heure de fin :</label>
+        <input type="text" id="end_time" name="end_time" placeholder="Heures et minutes théorique" required>
+        <button type="submit">Réserver</button>
+    </form>
+</div>
+
+</body>
+</html>
